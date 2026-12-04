@@ -1,0 +1,98 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.header {
+  background-color: $color-bg-main;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 90px;
+    padding-top: 5px;
+
+    @include mobile {
+      padding-top: 0;
+      justify-content: center;
+      gap: 50px;
+      min-height: 180px;
+    }
+  }
+
+  &__logo {
+    display: block;
+    flex: 0 1 220px;
+    min-width: 0;
+    margin-left: 5px;
+
+    @include mobile {
+      margin-left: 0;
+    }
+  }
+
+  &__logo-img {
+    width: 100%;
+    max-width: 220px;
+    aspect-ratio: 220 / 45;
+    object-fit: cover;
+  }
+
+  &__nav {
+    flex-shrink: 0;
+    margin-right: 4px;
+
+    @include mobile {
+      margin-right: 0;
+    }
+  }
+}
+
+.nav {
+  padding: 20px;
+
+  @include mobile {
+    padding: 0;
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+
+    @include mobile {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+
+  &__link {
+    position: relative;
+    display: block;
+    font-size: 26px;
+    line-height: 44px;
+    color: $color-black;
+    transition: color 0.2s;
+
+    // состояние Variant2 из макета: цвет текста и линия 2px
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 74px;
+      height: 2px;
+      background-color: $color-nav-line;
+      opacity: 0;
+      transform: translateX(-50%);
+      transition: opacity 0.2s;
+    }
+
+    &:hover {
+      color: $color-nav-hover;
+
+      &::after {
+        opacity: 1;
+      }
+    }
+  }
+}

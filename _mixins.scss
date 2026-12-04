@@ -1,0 +1,29 @@
+@use "variables" as *;
+
+@mixin tablet {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+// Фоновая картинка секции с прозрачностью (как opacity 85% в макете)
+@mixin bg-layer($image, $opacity: 1) {
+  position: relative;
+  isolation: isolate;
+  background-color: $color-white;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url($image) center / cover no-repeat;
+    opacity: $opacity;
+  }
+}

@@ -1,0 +1,69 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.earn {
+  @include bg-layer("../img/photo7.jpg", 0.85);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 620px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    @include mobile {
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      min-height: 705px;
+    }
+  }
+
+  &__title {
+    flex: 0 1 353px;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 44px;
+    color: $color-text;
+    margin-bottom: 34px;
+
+    @include mobile {
+      flex: none;
+      width: 100%;
+      max-width: 353px;
+      margin-bottom: 0;
+      font-size: 40px;
+    }
+  }
+  &__currency {
+    &--mobile {
+      display: none;
+    }
+
+    @include mobile {
+      &--desktop {
+        display: none;
+      }
+
+      &--mobile {
+        display: inline;
+      }
+    }
+  }
+
+  &__photo {
+    flex: 0 1 600px;
+    width: 600px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    object-fit: cover;
+
+    @include mobile {
+      flex: none;
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,104 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Секция с формой
+.join {
+  padding: 40px 0 49px;
+  background-color: $color-bg-main;
+
+  &__inner {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+// Форма
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+  padding: 10px 89px 15px 68px;
+  border-radius: 10px;
+  background-color: $color-white;
+  // в макете форма смещена вправо от центра секции
+  transform: translateX(64px);
+
+  @include tablet {
+    transform: none;
+  }
+
+  @include mobile {
+    max-width: 420px;
+    padding: 10px 62px 55px 48px;
+  }
+
+  &__title {
+    padding-left: 152px;
+    font-size: 35px;
+    font-weight: 600;
+    line-height: 38px;
+    color: $color-text;
+
+    @include mobile {
+      padding-left: 106px;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+
+    & + & {
+      margin-top: 7px;
+    }
+  }
+
+  &__label {
+    padding-left: 17px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 28px;
+    color: $color-text;
+
+    @include mobile {
+      padding-left: 12px;
+    }
+  }
+
+  &__input {
+    width: 100%;
+    height: 36px;
+    padding: 0 17px;
+    border: 1px solid rgba($color-black, 0.3);
+    border-radius: 7px;
+    background-color: rgba(217, 217, 217, 0.3);
+    font-size: 15px;
+    font-weight: 600;
+    color: $color-text;
+
+    @include mobile {
+      padding: 0 12px;
+    }
+
+    &::placeholder {
+      color: rgba($color-black, 0.5);
+    }
+
+    &:focus {
+      border-color: $color-text;
+      outline: 0;
+    }
+  }
+
+  &__button {
+    align-self: flex-start;
+    margin-top: 15px;
+    margin-left: 92px;
+
+    // в мобильном макете кнопки нет
+    @include mobile {
+      display: none;
+    }
+  }
+}

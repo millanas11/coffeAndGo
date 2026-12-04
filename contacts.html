@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — CoffeAndGo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__logo" href="index.html">
+        <img class="header__logo-img" src="img\logo.png" width="220" height="45" alt="CoffeAndGo">
+      </a>
+      <nav class="nav header__nav" aria-label="Основное меню">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="D:\барышева милана\кяр\курсач1\coffeandgo-about\about.html">O нас</a></li>
+          <li class="nav__item"><a class="nav__link" href="D:\барышева милана\кяр\курсач1\coffeandgo\index.html">Меню</a></li>
+          <li class="nav__item"><a class="nav__link" href="D:\барышева милана\кяр\курсач1\coffeandgo" aria-current="page">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="intro">
+      <div class="container intro__inner">
+        <div class="intro__card">
+          <h1 class="intro__title">Хочешь стать частью команды?</h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="join">
+      <div class="container join__inner">
+        <form class="form" action="#" method="post">
+          <h2 class="form__title">Форма</h2>
+
+          <div class="form__field">
+            <label class="form__label" for="first-name">Имя</label>
+            <input class="form__input" id="first-name" name="first-name" type="text" placeholder="Иван" autocomplete="given-name" required>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="last-name">Фамилия</label>
+            <input class="form__input" id="last-name" name="last-name" type="text" placeholder="Иванов" autocomplete="family-name" required>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="phone">Номер телефона</label>
+            <input class="form__input" id="phone" name="phone" type="tel" placeholder="+375(29)346890" autocomplete="tel" required>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="birth-date">Дата Рождения</label>
+            <input class="form__input" id="birth-date" name="birth-date" type="text" inputmode="numeric" placeholder="Дд.Мм.Гг" autocomplete="bday">
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="email">Email</label>
+            <input class="form__input" id="email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required>
+          </div>
+          <a href="404.html" class="intro__btn"></a>
+          <button class="button form__button" type="submit" href="D:\барышева милана\кяр\курсач1\главная\404.html">Отправить</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="earn">
+      <div class="container earn__inner">
+        <h2 class="earn__title">Зарабатывай от 1000<span class="earn__currency earn__currency--desktop">BYN</span><span class="earn__currency earn__currency--mobile">Б</span> в месяц на кофейне от CoffeAndGo</h2>
+        <img class="earn__photo" src="img/photo11.jpg" width="600" height="600" alt="Интерьер кофейни CoffeAndGo">
+      </div>
+    </section>
+
+    <section class="why">
+      <div class="container why__inner">
+        <h2 class="why__title">Почему выбирают нас</h2>
+        <ul class="why__list">
+          <li class="why__item why__item--wide">
+            <img class="why__img" src="img/image 5.png" width="320" height="230" alt="Бариста наливает молоко в кофе">
+            <p class="why__caption">Уникальная концепция</p>
+          </li>
+          <li class="why__item">
+            <img class="why__img" src="img/image 6.png" width="320" height="230" alt="Меню кофейни CoffeAndGo">
+            <p class="why__caption">Гибкое меню</p>
+          </li>
+          <li class="why__item">
+            <img class="why__img" src="img/image 7.png" width="320" height="230" alt="Интерьер кофейни">
+            <p class="why__caption">Стильный дизайн</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="footer__logo" href="index.html">
+        <img class="footer__logo-img" src="img/logo.png" width="220" height="45" alt="CoffeAndGo">
+      </a>
+      <div class="footer__side">
+        <ul class="social">
+          <li class="social__item">
+            <a class="social__link" href="#" aria-label="Instagram">
+              <img class="social__icon" src="img/instagram.png" alt="">
+            </a>
+          </li>
+          <li class="social__item">
+            <a class="social__link" href="#" aria-label="Twitter">
+              <img class="social__icon" src="img/twitter.png" alt="">
+            </a>
+          </li>
+          <li class="social__item social__item--telegram">
+            <a class="social__link" href="#" aria-label="Telegram">
+              <img class="social__icon" src="img/Vector.png" alt="">
+            </a>
+          </li>
+        </ul>
+        <address class="footer__address">г.Минск, Проспект Дзержинского 11</address>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

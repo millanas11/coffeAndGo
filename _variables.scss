@@ -1,0 +1,20 @@
+// Цвета из макета Figma
+$color-text: #402814;
+$color-bg-main: #c4a98a;
+$color-bg-light: #efe5d9;
+$color-button: #d1c3e0;
+$color-button-hover: #f5eefd;
+$color-nav-hover: #88685b;
+$color-black: #000;
+$color-white: #fff;
+
+// Шрифт
+$font-main: "Instrument Sans", Arial, sans-serif;
+
+// Сетка
+$container-width: 1148px;
+$container-gap: 20px;
+
+// Брейкпоинты (десктоп 1440 → планшет → мобильный 440)
+$bp-tablet: 1024px;
+$bp-mobile: 640px;
