@@ -1,0 +1,113 @@
+.process {
+    width: 100%;
+    height: 450px;
+    background-color: $color-tan;
+    overflow: hidden;
+
+    @include tablet {
+        height: auto;
+        padding: 10px 0 40px;
+    }
+
+    &__container {
+        height: 450px;
+        padding-top: 60px;
+
+        @include tablet {
+            height: auto;
+            padding-top: 10px;
+        }
+    }
+
+    &__wrapper {
+        width: 947px;
+        margin-left: 82px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+
+        @include tablet {
+            width: 100%;
+            margin-left: 0;
+            gap: 20px;
+        }
+    }
+
+    &__title {
+        width: 947px;
+        height: 44px;
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 43.92px;
+        color: $color-brown-dark;
+        text-align: center;
+
+        @include tablet {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    &__list {
+        width: 947px;
+        height: 254px;
+        @include flex-v-center;
+        gap: 118px;
+
+        @include tablet {
+            width: 100%;
+            height: auto;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        @include mobile {
+            flex-direction: column;
+            gap: 10px;
+        }
+    }
+
+    &__item {
+        position: relative;
+        width: 237px;
+        height: 254px;
+        background-color: $color-beige-bg;
+        border: 1px solid $color-brown-main;
+        border-radius: 14px;
+        box-shadow: inset 0px 4px 4px rgba(0, 0, 0, 0.25);
+
+        &--shadow {
+            box-shadow: inset 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25);
+        }
+    }
+
+    &__icon {
+        position: absolute;
+        left: 58px;
+        top: 37.97px;
+        width: 120px;
+        height: 126.62px;
+
+        &--third {
+            top: 38.05px;
+        }
+    }
+
+    &__text {
+        position: absolute;
+        left: 15px;
+        top: 192px;
+        width: 204px;
+        height: 34px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 17.08px;
+        color: $color-brown-main;
+
+        &--first {
+            top: 189px;
+        }
+    }
+}
