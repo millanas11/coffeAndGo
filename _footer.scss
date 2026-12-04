@@ -1,0 +1,88 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Мобильный макет: логотип и соцсети по центру столбиком (адрес в макете не показан)
+.footer {
+  height: 200px;
+  background-color: $color-bg-light;
+  overflow: hidden;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 163px;
+    margin-top: 18px;
+
+    // Планшет: логотип и соцсети в первой строке, адрес под ними
+    @include tablet {
+      flex-flow: row wrap;
+      align-content: center;
+      justify-content: space-between;
+      gap: 0;
+      padding: 0 20px;
+    }
+
+    // Десктоп: абсолютное позиционирование по макету 1440px
+    @include desktop {
+      display: block;
+      padding: 0;
+    }
+  }
+
+  &__logo {
+    flex-shrink: 0;
+
+    @include tablet {
+      order: 1;
+    }
+
+    @include desktop {
+      position: absolute;
+      left: 10px;
+      top: 26px;
+    }
+  }
+
+  &__address {
+    display: none;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 44px;
+    white-space: pre;
+    color: $color-text;
+
+    @include tablet {
+      display: block;
+      order: 3;
+      width: 100%;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    @include desktop {
+      position: absolute;
+      left: 748px;
+      top: 100px;
+      width: auto;
+      margin: 0;
+      text-align: left;
+    }
+  }
+
+  &__social {
+    flex-shrink: 0;
+
+    @include tablet {
+      order: 2;
+    }
+
+    @include desktop {
+      position: absolute;
+      left: 958px;
+      top: 23px;
+    }
+  }
+}

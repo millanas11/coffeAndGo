@@ -1,0 +1,50 @@
+@use '../abstracts/mixins' as *;
+
+// Мобильный макет: блок соцсетей 192×46, на планшете и десктопе — 168×46
+.social {
+  position: relative;
+  width: 192px;
+  height: 46px;
+
+  @include tablet {
+    width: 168px;
+  }
+
+  &__item {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+
+    &--instagram {
+      left: 0;
+      top: 6px;
+    }
+
+    &--twitter {
+      left: 70px;
+      top: 6px;
+
+      @include tablet {
+        left: 61px;
+      }
+    }
+
+    &--telegram {
+      left: 146px;
+      top: 0;
+
+      @include tablet {
+        left: 128px;
+      }
+    }
+  }
+
+  &__link {
+    display: block;
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+  }
+}

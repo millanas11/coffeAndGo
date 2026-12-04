@@ -1,0 +1,115 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.intro {
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+
+  @include tablet {
+    height: 500px;
+  }
+
+  // Фоновое изображение с прозрачностью 85%
+  // Мобильный и планшет: изображение заполняет блок (cover), сдвиг как в макете 440px
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('../img/intro-bg.png') 41.64% 0 / cover no-repeat;
+    opacity: 0.85;
+
+    // Десктоп: как в макете 1440px
+    @include desktop {
+      background: url('../img/intro-bg.png') 0.01% -84.4px / 100% 161.44% no-repeat;
+    }
+  }
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 10px;
+
+    @include tablet {
+      padding: 0 20px;
+    }
+
+    @include desktop {
+      display: block;
+      height: 500px;
+      padding: 0;
+    }
+  }
+
+  // Мобильный: белая карточка 420×307, текст и кнопка друг под другом
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    max-width: 420px;
+    padding: 51px 33px 53px;
+    border-radius: 27px;
+    background-color: $color-white;
+
+    @include small {
+      padding: 40px 24px;
+    }
+
+    // Планшет и десктоп: карточка 630×307, внутри абсолютное позиционирование
+    @include tablet {
+      display: block;
+      width: 630px;
+      max-width: 100%;
+      height: 307px;
+      padding: 0;
+    }
+
+    @include desktop {
+      position: absolute;
+      left: 178px;
+      top: 97px;
+    }
+  }
+
+  &__text {
+    width: 100%;
+    max-width: 300px;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 44px;
+    color: $color-black;
+
+    @include small {
+      font-size: 28px;
+    }
+
+    @include tablet {
+      position: absolute;
+      left: 35px;
+      top: 51px;
+      width: 400px;
+      max-width: none;
+      font-size: 34px;
+    }
+  }
+
+  // В мобильном макете кнопка 207×68 со шрифтом 20px
+  &__button {
+    flex-shrink: 0;
+    width: 207px;
+    font-size: 20px;
+
+    @include tablet {
+      position: absolute;
+      left: 35px;
+      top: 181px;
+      width: 310px;
+      font-size: 30px;
+    }
+  }
+}

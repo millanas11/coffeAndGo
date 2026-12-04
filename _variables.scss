@@ -1,0 +1,22 @@
+// Цвета из стилей макета
+$color-text: #402814;            // text
+$color-bg-light: rgba(#efe5d9, 0.85); // фон1 (в макете с прозрачностью 85%)
+$color-bg-dark: #c4a98a;         // фон2
+$color-button: #d1c3e0;          // button2
+$color-button-active: #f1e7fd;   // кнопка в состоянии Variant2
+$color-nav: #000;                // header text
+$color-nav-hover: #88685b;
+$color-label: #d9d9d9;
+$color-black: #000;
+$color-white: #fff;
+
+// Шрифт
+$font-main: 'Instrument Sans', sans-serif;
+
+// Размеры
+$container-width: 1148px;
+
+// Брейкпоинты (mobile-first: базовые стили — мобильные, 440px по макету)
+$bp-small: 400px;    // узкие телефоны
+$bp-tablet: 768px;   // планшет и выше
+$bp-desktop: 1180px; // десктоп (макет 1440px, контейнер 1148px)

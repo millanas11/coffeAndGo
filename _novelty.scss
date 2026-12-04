@@ -1,0 +1,58 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.novelty {
+  padding: 20px 0 40px;
+  background-color: $color-bg-light;
+  overflow: hidden;
+
+  @include tablet {
+    padding: 40px 0 50px;
+  }
+
+  @include desktop {
+    height: 518px;
+    padding: 0;
+  }
+
+  &__container {
+    @include desktop {
+      height: 520px;
+    }
+  }
+
+  // Мобильный макет: заголовок выровнен по левому краю карточки (колонка 245px)
+  &__title {
+    width: 245px;
+    margin: 0 auto;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: normal;
+    text-align: left;
+    color: $color-text;
+
+    @include text-shadow-title;
+
+    @include tablet {
+      width: auto;
+      text-align: center;
+    }
+
+    @include desktop {
+      position: absolute;
+      left: calc(50% + 0.5px);
+      top: 47px;
+      margin: 0;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+  }
+
+  // Десктоп: карточки стоят на top: 135px, как в макете
+  // (отступ слева 22px и промежутки между карточками задаются в скрипте в index.html)
+  &__slider {
+    @include desktop {
+      padding-top: 135px;
+    }
+  }
+}

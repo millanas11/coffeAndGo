@@ -1,0 +1,103 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Мобильный макет: текст по центру, затем кнопка, затем картинка 320×320
+.promo {
+  padding: 40px 10px 39px;
+  background-color: $color-bg-dark;
+  overflow: hidden;
+
+  @include tablet {
+    height: 345px;
+    padding: 0;
+  }
+
+  &__container {
+    @include tablet {
+      height: 345px;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    // Планшет и десктоп: блок 610×300 с абсолютным позиционированием внутри
+    @include tablet {
+      display: block;
+      position: relative;
+      width: 610px;
+      height: 300px;
+      margin: 23px auto 0;
+      text-align: left;
+    }
+
+    @include desktop {
+      position: absolute;
+      left: 252px;
+      top: 23px;
+      margin: 0;
+    }
+  }
+
+  &__image {
+    order: 4;
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+
+    @include tablet {
+      position: absolute;
+      left: 336px;
+      top: -25px;
+      order: 0;
+    }
+  }
+
+  &__title {
+    width: 100%;
+    max-width: 420px;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: normal;
+    color: $color-text;
+
+    @include tablet {
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 462px;
+      max-width: none;
+      height: 146px;
+    }
+  }
+
+  &__subtitle {
+    margin-top: 17px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: normal;
+    color: $color-text;
+
+    @include tablet {
+      position: absolute;
+      left: 0;
+      top: 135px;
+      width: 337.46px;
+      margin: 0;
+    }
+  }
+
+  &__button {
+    margin-top: 6px;
+
+    @include tablet {
+      position: absolute;
+      left: 0;
+      top: 211px;
+      margin: 0;
+    }
+  }
+}

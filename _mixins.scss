@@ -1,0 +1,33 @@
+@use 'variables' as *;
+
+@mixin absolute($left: null, $top: null, $width: null, $height: null) {
+  position: absolute;
+  left: $left;
+  top: $top;
+  width: $width;
+  height: $height;
+}
+
+@mixin text-shadow-title {
+  text-shadow: 0 4px 5px rgba(0, 0, 0, 0.25);
+}
+
+// Адаптивные миксины (mobile-first)
+// Базовые стили — мобильные; tablet / desktop дополняют их через min-width
+@mixin small {
+  @media (max-width: #{$bp-small}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: #{$bp-tablet}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$bp-desktop}) {
+    @content;
+  }
+}

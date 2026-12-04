@@ -1,0 +1,66 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Слайдер на Swiper.js (карточки «Свежая выпечка» и «Новинка!»)
+// Swiper подключён с собственными именами классов (см. скрипт в index.html),
+// поэтому стили Swiper (swiper-bundle.min.css) не нужны.
+// На десктопе (≥1180px) все 4 карточки стоят в ряд, как в макете, точки — под ними.
+.slider {
+  position: relative;
+  padding-top: 10px;
+  overflow: hidden;
+  touch-action: pan-y;
+
+  &__wrapper {
+    display: flex;
+    box-sizing: content-box;
+    width: 100%;
+    transition-property: transform;
+  }
+
+  &__slide {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    width: 100%;
+  }
+
+  // Точки пагинации — всегда под карточками (идут в потоке сразу после списка)
+  &__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 0 10px;
+  }
+
+  // Точка: серая, активная — синяя (как на главной странице)
+  &__dot {
+    display: block;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: $color-label;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+
+    &--active {
+      background-color: #0d6efd;
+      transform: scale(1.2);
+    }
+  }
+
+  // Десктоп: все карточки помещаются в ряд, как в макете.
+  // Ширину слайда задаёт сама карточка (slidesPerView: 'auto' в js/slider.js),
+  // а точки остаются под карточками.
+  @include desktop {
+    overflow: visible;
+
+    &__slide {
+      justify-content: flex-start;
+      width: auto;
+    }
+  }
+}

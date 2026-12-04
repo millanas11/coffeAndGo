@@ -1,0 +1,53 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Мобильный макет: шапка 180px — логотип слева, меню столбиком справа
+.header {
+  height: 180px;
+  background-color: $color-bg-dark;
+
+  @include tablet {
+    height: 90px;
+  }
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding: 0 24px;
+
+    @include small {
+      padding: 0 16px;
+    }
+
+    @include tablet {
+      padding: 0 20px;
+    }
+
+    // Десктоп: абсолютное позиционирование по макету 1440px
+    @include desktop {
+      display: block;
+      height: 90px;
+      padding: 0;
+    }
+  }
+
+  &__logo {
+    flex-shrink: 0;
+
+    @include desktop {
+      position: absolute;
+      left: 5px;
+      top: 25px;
+    }
+  }
+
+  &__nav {
+    @include desktop {
+      position: absolute;
+      left: 724px;
+      top: 6px;
+    }
+  }
+}

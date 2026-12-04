@@ -1,0 +1,18 @@
+@use '../abstracts/mixins' as *;
+
+.logo {
+  display: block;
+
+  &__image {
+    width: 220px;
+    height: 45px;
+    object-fit: cover;
+
+    // на узких телефонах логотип уменьшается, пропорции 220×45 сохраняются
+    @include small {
+      width: 160px;
+      height: auto;
+      aspect-ratio: 220 / 45;
+    }
+  }
+}
