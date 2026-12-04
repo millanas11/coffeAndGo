@@ -1,0 +1,86 @@
+// Страница «О нас» — главные принципы (макет: высота 420px)
+// В макете блок начинается на 2px ниже предыдущего и на 2px заходит на подвал
+.about-principles {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 420px;
+    margin-top: 2px;
+    overflow: hidden;
+
+    @include tablet {
+        height: auto;
+        min-height: 313px;
+    }
+
+    &__bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        opacity: 0.85;
+        pointer-events: none;
+    }
+
+    &__container {
+        height: 420px;
+        overflow: hidden;
+
+        @include tablet {
+            height: auto;
+            overflow: visible;
+            padding: 40px 20px;
+        }
+    }
+
+    &__content {
+        position: absolute;
+        left: 115px;
+        top: 85px;
+        width: 681px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        color: $color-brown-dark;
+
+        @include tablet {
+            position: static;
+            width: 100%;
+            gap: 20px;
+        }
+    }
+
+    &__title {
+        font-size: 44px;
+        font-weight: 700;
+        line-height: 44px;
+
+        @include tablet {
+            font-size: clamp(26px, 6.5vw, 44px);
+            line-height: 1.2;
+        }
+    }
+
+    &__list {
+        font-size: 36px;
+        font-weight: 600;
+        line-height: 44px;
+        list-style: decimal;
+        white-space: nowrap;
+
+        @include tablet {
+            font-size: clamp(18px, 5vw, 36px);
+            line-height: 1.4;
+        }
+    }
+
+    &__item {
+        margin-left: 54px;
+
+        @include tablet {
+            margin-left: clamp(30px, 8vw, 54px);
+        }
+    }
+}

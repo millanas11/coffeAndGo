@@ -1,0 +1,10 @@
+.logo {
+    img {
+        @include image-cover;
+
+        @include tablet {
+            height: auto;
+            object-fit: contain;
+        }
+    }
+}
